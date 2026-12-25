@@ -39,6 +39,7 @@ Compared with 3.6.0, in graphs: [ภาษาไทย](docs/images/whats-new-5.
 - Times follow the forum's date format and timezone instead of "5 minutes ago".
 - The general chat keeps the newest 10,000 messages by default. Unread private messages are never deleted.
 - The chat checks for new messages less often when idle or in a background tab, and reconnects by itself.
+- The chat has a new look: a light theme and a dark theme that each cover the online list too, compact member cards, and a member count for each role.
 - The online list keeps its own record, so the forum's "who's online" shows where members really are.
 - Only admins and super moderators can clear the chat or edit the notice. Section moderators can still delete messages, ban and unban.
 

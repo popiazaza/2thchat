@@ -134,6 +134,11 @@
   function safeColor(color) {
     return /^#?[0-9a-zA-Z]{1,20}$/.test(color || "") ? color : "";
   }
+  // A name's group colour, also as a variable: the dark theme lightens it (th_chat.css).
+  function nameStyle(color) {
+    color = safeColor(color);
+    return color ? "color:" + color + ";--thchat-color:" + color : null;
+  }
   function rememberUser(uid, name, color, avatar) {
     if (!uid || !name) return;
     users[uid] = { name: name, color: color || "", avatar: avatar || (users[uid] && users[uid].avatar) || "" };
@@ -397,7 +402,7 @@
           element("img", { src: message.avatar, title: message.name, alt: message.name, className: "thchat-avatar", loading: "lazy" }),
         ]),
       ]);
-      var name = element("a", { className: "thchat-username thchat-user-" + message.uid, href: "javascript:void(0);", "data-act": "profile", "data-uid": message.uid, style: message.color ? "color:" + message.color : null, text: message.name });
+      var name = element("a", { className: "thchat-username thchat-user-" + message.uid, href: "javascript:void(0);", "data-act": "profile", "data-uid": message.uid, style: nameStyle(message.color), text: message.name });
       // A bot's message for someone else: the bot's picture (or a bot icon) instead of its badges.
       var nameBadge = message.via
         ? element("span", { className: "thchat-badges thchat-via-bot", title: lang("via_bot", { name: message.via.name }) }, [
@@ -472,7 +477,7 @@
       return;
     }
     strip.classList.remove("thchat-reply-missing");
-    strip.appendChild(element("span", { className: "thchat-reply-name", style: safeColor(reply.color) ? "color:" + safeColor(reply.color) : null, text: reply.name }));
+    strip.appendChild(element("span", { className: "thchat-reply-name", style: nameStyle(reply.color), text: reply.name }));
     var text = reply.kind === "gif" ? "GIF" : reply.kind === "image" ? lang("reply_image") : reply.partial ? "“" + reply.text + "”" : reply.text;
     strip.appendChild(element("span", { className: "thchat-reply-text", text: text }));
   }
@@ -924,7 +929,7 @@
     if (sideList.alerts && sideList.alerts.pm) fragment.appendChild(notificationItem("home.php?mod=space&do=pm", "pm.png", lang("new_pm")));
     if (sideList.mode === "private") {
       if (sideList.guest) {
-        fragment.appendChild(element("div", { style: "color:#fff;text-align:center;margin-top:10px;", html: lang("private_login") }));
+        fragment.appendChild(element("div", { style: "text-align:center;margin-top:10px;", html: lang("private_login") }));
       }
       sideList.items.forEach(function (chat) {
         rememberUser(chat.uid, chat.name, chat.color, chat.avatar);
@@ -932,12 +937,10 @@
         fragment.appendChild(
           element("div", { className: "thchat-side-item" }, [
             element("div", { className: "thchat-side-card thchat-private-item", "data-act": "private", "data-uid": chat.uid }, [
-              element("div", { style: "display:inline-block;vertical-align:top;" }, [element("img", { src: chat.avatar, title: chat.name, alt: chat.name, className: "thchat-avatar", loading: "lazy" })]),
+              element("div", { className: "thchat-side-avatar" }, [element("img", { src: chat.avatar, title: chat.name, alt: chat.name, className: "thchat-avatar", loading: "lazy" })]),
               element("div", { className: "thchat-side-text" }, [
-                element("span", { className: "thchat-side-name thchat-user-" + chat.uid, style: "cursor:pointer" + (chat.color ? ";color:" + chat.color : ""), text: chat.name }),
-                element("br"),
-                // The add-ons' badges on the second line, where there is room (the name line is short).
-                element("span", { className: "thchat-side-line" }, [nameBadges(chat.uid) || "", element("span", { id: "thchat-side-status-" + chat.uid, className: "thchat-side-line-text" }, [status])]),
+                element("div", { className: "thchat-side-nameline" }, [element("span", { className: "thchat-side-name thchat-user-" + chat.uid, style: "cursor:pointer" + (chat.color ? ";--thchat-color:" + chat.color : ""), text: chat.name }), nameBadges(chat.uid) || ""]),
+                element("div", { id: "thchat-side-status-" + chat.uid, className: "thchat-side-line" }, [status]),
               ]),
             ]),
           ])
@@ -945,15 +948,18 @@
       });
     } else {
       var heading = null;
+      var groupCounts = {};
+      sideList.items.forEach(function (member) {
+        groupCounts[member.group] = (groupCounts[member.group] || 0) + 1;
+      });
       sideList.items.forEach(function (member) {
         if (member.group && member.group !== heading) {
           heading = member.group;
-          fragment.appendChild(element("div", { className: "thchat-side-heading", text: heading }));
+          fragment.appendChild(element("div", { className: "thchat-side-heading" }, [element("span", { text: heading }), element("span", { className: "thchat-side-count", text: groupCounts[heading] })]));
         }
         rememberUser(member.uid, member.name, member.color, member.avatar);
-        var name = element("a", { className: "thchat-side-name thchat-user-" + member.uid, href: "javascript:void(0);", "data-act": "profile", "data-uid": member.uid, style: "cursor:pointer" + (member.color ? ";color:" + member.color : "") }, [member.banned ? element("strike", { text: member.name }) : member.name]);
-        // On hover, over the member's group: mention them, and open a private chat with them.
-        // Nothing for yourself (you can't mention or write to yourself): your group stays.
+        var name = element("a", { className: "thchat-side-name thchat-user-" + member.uid, href: "javascript:void(0);", "data-act": "profile", "data-uid": member.uid, style: "cursor:pointer" + (member.color ? ";--thchat-color:" + member.color : "") }, [member.banned ? element("strike", { text: member.name }) : member.name]);
+        // On hover: mention them, and open a private chat with them. Nothing for yourself.
         var isSelf = !!config.uid && member.uid === config.uid;
         var actions = element("span", { className: "thchat-side-actions" });
         if (!isSelf) {
@@ -975,17 +981,18 @@
           if (!memberBadge) {
             nameLine.push(member.via.icon
               ? element("img", { className: "thchat-via-icon", src: member.via.icon, alt: member.via.label, title: viaTitle })
-              : element("span", { className: "thchat-via-label", style: member.via.color ? "color:" + member.via.color : null, title: viaTitle, text: member.via.label }));
+              : element("span", { className: "thchat-via-label", style: member.via.color ? "--thchat-color:" + member.via.color : null, title: viaTitle, text: member.via.label }));
           }
         }
-        // The second line: the add-ons' badges (a bot: what it does). Without one, the name alone,
-        // in the middle.
-        var second = memberBadge || member.about ? [element("br"), element("span", { className: "thchat-side-line" }, [memberBadge || "", member.about ? element("span", { className: "thchat-side-line-text", text: member.about }) : ""])] : [];
+        if (memberBadge) nameLine.push(memberBadge);
         fragment.appendChild(
           element("div", { className: "thchat-side-item" }, [
             element("div", { className: "thchat-side-card" + (isSelf ? " thchat-side-self" : "") + (member.via ? " thchat-side-via" : "") }, [
               avatarBox,
-              element("div", { className: "thchat-side-text" + (second.length ? "" : " thchat-side-oneline") }, nameLine.concat(second)),
+              element("div", { className: "thchat-side-text" + (member.about ? "" : " thchat-side-oneline") }, [
+                element("div", { className: "thchat-side-nameline" }, nameLine),
+                member.about ? element("div", { className: "thchat-side-line", text: member.about }) : "",
+              ]),
               actions,
             ]),
           ])
@@ -999,8 +1006,8 @@
   function notificationItem(href, icon, text) {
     return element("div", { className: "thchat-side-item" }, [
       element("a", { href: href, target: "_blank" }, [
-        element("div", { className: "thchat-side-card", style: "text-align:center;font-weight:bold;" }, [
-          element("img", { src: "source/plugin/th_chat/static/images/" + icon, style: "padding-right:5px", align: "absmiddle" }),
+        element("div", { className: "thchat-side-card", style: "justify-content:center;font-weight:bold;" }, [
+          element("img", { src: "source/plugin/th_chat/static/images/" + icon, alt: "" }),
           text,
         ]),
       ]),
@@ -1481,8 +1488,7 @@
     state.replyId = id;
     state.replyPart = part || "";
     var text = part ? "“" + part + "”" : excerptLine(message);
-    var color = safeColor(message.color);
-    showCommandBar("reply", [lang("reply_to") + " ", element("span", { className: "thchat-reply-name", style: color ? "color:" + color : null, text: message.name })], text);
+    showCommandBar("reply", [lang("reply_to") + " ", element("span", { className: "thchat-reply-name", style: nameStyle(message.color), text: message.name })], text);
     messageInput().focus();
   }
 
@@ -1559,7 +1565,7 @@
       element("div", { className: "thchat-private-bar" }, [
         element("img", { src: user.avatar || config.noAvatar, className: "thchat-avatar", width: 24, height: 24 }),
         element("span", { className: "thchat-banner-title", text: lang("private_with") }),
-        element("a", { className: "thchat-username thchat-user-" + uid, href: "javascript:void(0);", "data-act": "profile", "data-uid": uid, style: user.color ? "color:" + user.color : null, text: user.name || "UID " + uid }),
+        element("a", { className: "thchat-username thchat-user-" + uid, href: "javascript:void(0);", "data-act": "profile", "data-uid": uid, style: nameStyle(user.color), text: user.name || "UID " + uid }),
         nameBadges(uid) || "",
         close,
       ])

@@ -22,14 +22,14 @@
 }
 
 .thchat-notice-bar {
-  background-color: #d9edf7;
-  color: #31708f;
+  background-color: var(--thchat-notice);
+  color: var(--thchat-notice-text);
   clear: both;
   padding: 0 8px;
   height: 33px;
   box-sizing: border-box;
   line-height: 33px;
-  border-right: 1px solid #ccc;
+  border-right: 1px solid var(--thchat-border);
 }
 
 /* The chat's own buttons, top right of the notice bar: edit the notice, full screen, settings. */
@@ -90,9 +90,9 @@
 }
 
 #thchat-messages {
-  border-top: 1px solid #ccc;
-  border-right: 1px solid #ccc;
-  border-bottom: 1px solid #ccc;
+  border-top: 1px solid var(--thchat-border);
+  border-right: 1px solid var(--thchat-border);
+  border-bottom: 1px solid var(--thchat-border);
   box-sizing: border-box;
   position: relative;
   overflow-y: scroll;
@@ -173,9 +173,10 @@
 
 #thchat-side-list {
   width: 200px;
-  background: #444753;
+  background: var(--thchat-panel);
+  color: var(--thchat-panel-text);
   overflow-y: scroll;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--thchat-border);
   box-sizing: border-box;
 }
 
@@ -193,8 +194,10 @@
 #thchat-editor-message {
   border-top: none;
   border-bottom: none;
-  border-left: 1px solid #ccc;
+  border-left: 1px solid var(--thchat-border);
   border-right: none;
+  background: var(--thchat-field);
+  color: var(--thchat-field-text);
   line-height: normal;
   width: 100%;
   box-sizing: border-box;
@@ -216,9 +219,9 @@
 }
 
 .thchat-command-banner {
-  background: #eaeaea;
+  background: var(--thchat-surface);
   padding: 5px 10px;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--thchat-border);
   min-height: 24px;
   display: flex;
   align-items: center;
@@ -441,12 +444,59 @@
   position: relative;
 }
 
+/* The colours of the chat, the lists beside it and the message box, light then dark. */
+#thchat {
+  --thchat-surface: #f1f3f6;
+  --thchat-notice: #dcecf8;
+  --thchat-notice-text: #1d5277;
+  --thchat-border: #d5dae1;
+  --thchat-field: #fff;
+  --thchat-field-text: #262a31;
+  --thchat-accent: #2b7acd;
+  --thchat-panel: #e6eaef;
+  --thchat-tab: #f7f8fa;
+  --thchat-tab-hover: #eef1f5;
+  --thchat-tab-text: #5b6472;
+  --thchat-tab-active-text: #262a31;
+  --thchat-pill: rgba(255, 255, 255, 0.75);
+  --thchat-pill-hover: #d9e5f2;
+  --thchat-pill-solid: #f9fafb;
+  --thchat-pill-button: rgba(43, 122, 205, 0.14);
+  --thchat-panel-text: #303641;
+  --thchat-panel-muted: #5b6472;
+  --thchat-panel-line: #c3cad4;
+  --thchat-unread: #d32f2f;
+}
+
+#thchat.thchat-dark {
+  --thchat-surface: #262b34;
+  --thchat-notice: #2d3440;
+  --thchat-notice-text: #cfd6e0;
+  --thchat-border: #15181d;
+  --thchat-field: #20242c;
+  --thchat-field-text: #e3e5e8;
+  --thchat-accent: #60a2e4;
+  --thchat-panel: #20242c;
+  --thchat-tab: #2a303a;
+  --thchat-tab-hover: #323945;
+  --thchat-tab-text: #a9b0bc;
+  --thchat-tab-active-text: #fff;
+  --thchat-pill: rgba(255, 255, 255, 0.07);
+  --thchat-pill-hover: rgba(255, 255, 255, 0.14);
+  --thchat-pill-solid: #30343b;
+  --thchat-pill-button: rgba(255, 255, 255, 0.16);
+  --thchat-panel-text: #eef0f3;
+  --thchat-panel-muted: #a9b0bc;
+  --thchat-panel-line: rgba(255, 255, 255, 0.14);
+  --thchat-unread: #ff9d94;
+}
+
 #thchat {
   text-align: left;
   margin-bottom: 8px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--thchat-border);
   box-sizing: border-box;
-  background: #eaeaea;
+  background: var(--thchat-surface);
   /* The message menu is placed inside the chat box. */
   position: relative;
 }
@@ -577,7 +627,7 @@
   bottom: -2px;
   width: 9px;
   height: 9px;
-  border: 2px solid #fff;
+  border: 2px solid var(--thchat-pill-solid);
   border-radius: 50%;
   box-sizing: content-box;
 }
@@ -592,10 +642,6 @@
 
 .thchat-status-dnd {
   background: #f23f43;
-}
-
-#thchat.thchat-dark .thchat-status-dot {
-  border-color: #4a515e;
 }
 
 #thchat-upload-input {
@@ -769,13 +815,13 @@
   cursor: pointer;
   width: 24px;
   height: 24px;
-  background-color: #eaeaea;
+  background-color: var(--thchat-surface);
   transition: 0.2s;
   color: #666;
 }
 
 #thchat-emoji-button {
-  border-left: 1px solid #ccc;
+  border-left: 1px solid var(--thchat-border);
 }
 
 /* The phone layout draws its own icons inside these buttons (template/touch/chat.htm). */
@@ -812,27 +858,7 @@
 
 #thchat-emoji-button:hover,
 #thchat-upload-button:hover {
-  background-color: #fff;
-}
-
-.thchat-side-card {
-  background-color: #fff;
-  border-radius: 4px;
-  padding: 4px;
-}
-
-.thchat-side-card.thchat-private-item {
-  transition: 0.2s;
-  cursor: pointer;
-  background-color: #fff;
-  background-image: url("../images/private.svg");
-  background-size: 16px 16px;
-  background-repeat: no-repeat;
-  background-position: 99% 50%;
-}
-
-.thchat-side-card.thchat-private-item:hover {
-  background-color: #dedede;
+  background-color: var(--thchat-field);
 }
 
 .thchat-side-item:nth-child(1) {
@@ -840,7 +866,7 @@
 }
 
 .thchat-side-item {
-  padding: 0 5px 5px 5px;
+  padding: 0 5px 4px;
 }
 
 .thchat-avatar-cell .thchat-avatar {
@@ -850,7 +876,7 @@
 }
 
 .thchat-toolbar {
-  border-top: 1px solid #ccc;
+  border-top: 1px solid var(--thchat-border);
   height: 25px;
 }
 
@@ -899,6 +925,10 @@
   cursor: pointer;
   width: 50%;
   height: 33px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--thchat-border);
+  background: var(--thchat-tab);
+  color: var(--thchat-tab-text);
   line-height: 33px;
   transition: 0.3s;
 }
@@ -912,13 +942,14 @@
 }
 
 .thchat-tab.thchat-active {
+  border-bottom: 2px solid var(--thchat-accent);
   font-weight: bold;
-  background: #444753;
-  color: #fff;
+  background: var(--thchat-panel);
+  color: var(--thchat-tab-active-text);
 }
 
 .thchat-tab:not(.thchat-active):hover {
-  background: #afb5c1;
+  background: var(--thchat-tab-hover);
 }
 
 /* A tab whose list is on its way: it pulses until the list arrives (th_chat.js switchList). */
@@ -947,9 +978,10 @@
 #thchat-unread-count {
   color: #fff;
   font-weight: bold;
-  padding: 1px 3px;
-  border-radius: 3px;
-  background: #f00;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #e53935;
+  line-height: normal;
   display: none;
 }
 
@@ -970,56 +1002,22 @@
   font-size: 18px;
 }
 
-#thchat.thchat-dark .thchat-notice-bar {
-  background-color: #1e2126;
-  color: #fff;
-  border-color: #616773;
-}
-
 #thchat.thchat-dark .thchat-time {
   color: #ccc;
 }
 
-#thchat.thchat-dark .thchat-message-body,
-#thchat.thchat-dark .thchat-side-card {
+#thchat.thchat-dark .thchat-message-body {
   background-color: #4a515e;
   color: #fff;
 }
 
-#thchat.thchat-dark .thchat-side-card.thchat-private-item {
-  background-color: #4a515e;
-}
-
-#thchat.thchat-dark #thchat-messages,
-#thchat.thchat-dark #thchat-side-list {
-  background: #303641;
+#thchat.thchat-dark #thchat-messages {
+  background: var(--thchat-surface);
   color: #bec0c2;
-}
-
-#thchat.thchat-dark .thchat-side-card.thchat-private-item:hover {
-  background-color: #5a616f;
 }
 
 #thchat.thchat-dark .thchat-message-body {
   box-shadow: none;
-}
-
-#thchat.thchat-dark #thchat-messages {
-  border-top: 1px solid #333;
-  border-right: 1px solid #333;
-  border-bottom: 1px solid #333;
-}
-
-#thchat.thchat-dark {
-  border: 1px solid #333;
-}
-
-#thchat.thchat-dark .thchat-tab.thchat-active {
-  background: #303641;
-}
-
-#thchat.thchat-dark .thchat-notice-bar {
-  border-right: 1px solid #333;
 }
 
 #thchat.thchat-dark #thchat-layout a {
@@ -1073,13 +1071,17 @@
   color: #fff;
 }
 
-#thchat.thchat-dark .thchat-command-banner {
-  background: #4a515e;
-  border-bottom: 1px solid #333;
+/* Discuz's own black toolbar icons, made light. */
+#thchat.thchat-dark .thchat-editor > .fbld,
+#thchat.thchat-dark .thchat-editor > .fbld + a,
+#thchat.thchat-dark .thchat-editor > .fclr,
+#thchat.thchat-dark .thchat-editor > .fqt,
+#thchat.thchat-dark .thchat-editor > .fcd {
+  filter: invert(1) hue-rotate(180deg);
 }
 
-#thchat.thchat-dark #thchat-side-list {
-  border-bottom: 1px solid #333;
+#thchat.thchat-dark #thchat-layout .thchat-bar-icon {
+  color: inherit;
 }
 
 #thchat #thchat-emoji-popup {
@@ -1121,85 +1123,144 @@
   display: none;
 }
 
-/* A card's name and second line (the add-ons' badges, then the group or the last message): the
-   second line's text is cut short with … when the badges need the room. */
-.thchat-side-text {
-  display: inline-block;
-  position: relative;
-  max-width: calc(100% - 46px);
-  height: 32px;
-  margin-left: 10px;
-  line-height: 15px;
-  vertical-align: top;
-}
-
-.thchat-side-line {
-  display: inline-flex;
+/* A pill in the online or private list: the picture, the name (and a second line: the add-ons'
+   badges, a bot's description or the last message's time), then the buttons shown on hover. */
+.thchat-side-card {
+  display: flex;
   align-items: center;
-  max-width: 100%;
-  white-space: nowrap;
-  vertical-align: top;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 18px;
+  background: var(--thchat-pill);
+  color: var(--thchat-panel-muted);
+  transition: background-color 0.15s;
 }
 
-.thchat-side-line .thchat-badges {
-  flex: none;
-  margin: 0 4px 0 0;
+.thchat-side-card:hover {
+  background: var(--thchat-pill-hover);
 }
 
-.thchat-side-line-text {
+.thchat-private-item {
+  cursor: pointer;
+}
+
+.thchat-side-card .thchat-avatar {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.thchat-side-text {
+  flex: 1;
   min-width: 0;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.thchat-side-text.thchat-side-oneline {
+  line-height: 28px;
+}
+
+/* A long name is cut short; the icons after it always show. */
+.thchat-side-nameline {
+  display: flex;
+  align-items: center;
+}
+
+.thchat-side-nameline > * {
+  flex: none;
+}
+
+.thchat-side-nameline > .thchat-side-name {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.thchat-side-name,
+.thchat-side-line {
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* A member group's heading in the online list, above its members. */
+#thchat #thchat-side-list .thchat-side-card .thchat-side-name,
+#thchat #thchat-side-list .thchat-side-card .thchat-via-label {
+  color: var(--thchat-color, var(--thchat-panel-text));
+}
+
+#thchat #thchat-side-list a:hover {
+  text-decoration: none;
+}
+
+/* Member group colours are picked for a light page: on the dark theme, the dark ones are made
+   light enough to read. */
+@supports (color: oklch(from red l c h)) {
+  #thchat.thchat-dark [style*="--thchat-color"] {
+    color: oklch(from var(--thchat-color) max(l, 0.78) c h) !important;
+  }
+}
+
+/* A mention keeps its group colour in the stored message, too dark for the dark theme. */
+#thchat.thchat-dark .thchat-mention {
+  color: #60a2e4 !important;
+}
+
+#thchat .thchat-side-card .thchat-time {
+  color: var(--thchat-panel-muted);
+}
+
+.thchat-side-card .thchat-unread {
+  color: var(--thchat-unread);
+}
+
+/* A member group's heading in the online list, in line with its members' pictures: its name, a
+   line, and how many are online. */
 .thchat-side-heading {
-  margin: 8px 2px 3px;
-  overflow: hidden;
-  color: #c8ccd4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 14px 4px 9px;
+  color: var(--thchat-panel-muted);
   font-size: 11px;
   font-weight: bold;
   white-space: nowrap;
+}
+
+.thchat-side-heading > span:first-child {
+  overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.thchat-side-heading:first-child {
-  margin-top: 2px;
+.thchat-side-count {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  gap: 6px;
 }
 
-.thchat-side-card {
-  position: relative;
+.thchat-side-count::before {
+  content: "";
+  flex: 1;
+  min-width: 12px;
+  height: 1px;
+  background: var(--thchat-panel-line);
 }
 
-/* The name alone, in the middle of the card. */
-.thchat-side-text.thchat-side-oneline {
-  line-height: 32px;
-}
-
-/* On hover, at the card's right (your own card has none). */
 .thchat-side-card:hover .thchat-side-actions {
   display: inline-flex;
-  position: absolute;
-  top: 50%;
-  right: 4px;
+  flex: none;
   gap: 2px;
-  align-items: center;
-  padding: 2px;
-  border-radius: 6px;
-  background: inherit;
-  transform: translateY(-50%);
 }
 
-#thchat .thchat-side-actions a {
-  color: #666;
+#thchat #thchat-side-list .thchat-side-actions a {
+  padding: 4px;
+  border-radius: 50%;
+  color: var(--thchat-panel-muted);
   line-height: 0;
-  padding: 2px;
-  border-radius: 3px;
 }
 
-#thchat .thchat-side-actions a:hover {
-  color: #111;
-  background: rgba(0, 0, 0, 0.08);
+#thchat #thchat-side-list .thchat-side-actions a:hover {
+  background: var(--thchat-pill-button);
+  color: var(--thchat-panel-text);
 }
 
 #thchat .thchat-side-actions .thchat-icon svg {
@@ -1235,15 +1296,15 @@ a.thchat-username {
   cursor: pointer;
   height: 24px;
   padding: 0 4px;
-  background-color: #eaeaea;
-  border-left: 1px solid #ccc;
+  background-color: var(--thchat-surface);
+  border-left: 1px solid var(--thchat-border);
   color: #555;
   font: bold 11px/24px sans-serif;
   transition: 0.2s;
 }
 
 #thchat-gif-button:hover {
-  background-color: #fff;
+  background-color: var(--thchat-field);
 }
 
 #thchat #thchat-gif-popup {
@@ -1376,12 +1437,10 @@ a.thchat-username {
 /* Messages that @mention you or reply to you */
 #thchat .thchat-row-mention {
   background: rgba(255, 179, 0, 0.1);
-  box-shadow: inset 3px 0 0 #ffb300;
 }
 
 #thchat.thchat-dark .thchat-row-mention {
   background: rgba(255, 202, 40, 0.08);
-  box-shadow: inset 3px 0 0 #c99a1e;
 }
 
 /* /help (only shown to you) */
@@ -1542,7 +1601,7 @@ html.thchat-fullscreen body {
   flex-direction: column;
   overflow: hidden;
   font-size: 14px;
-  background: #eaeaea;
+  background: var(--thchat-surface);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -1760,7 +1819,7 @@ html.thchat-fullscreen body {
   max-width: 85%;
   display: flex;
   flex-direction: column;
-  background: #444753;
+  background: var(--thchat-panel);
   box-shadow: -2px 0 12px rgba(0, 0, 0, 0.25);
   transform: translateX(100%);
   visibility: hidden;
@@ -1785,22 +1844,15 @@ html.thchat-fullscreen body {
   height: 42px;
   line-height: 42px;
   text-align: center;
-  color: #c8cbd2;
-  background: #363944;
-}
-
-#thchat .thchat-drawer-tabs .thchat-tab.thchat-active {
-  color: #fff;
-  background: #444753;
 }
 
 @keyframes thchat-drawer-tab-pulse {
   0%,
   100% {
-    background-color: #363944;
+    background-color: var(--thchat-tab);
   }
   50% {
-    background-color: #5a5f6e;
+    background-color: var(--thchat-panel-line);
   }
 }
 
@@ -1821,22 +1873,23 @@ html.thchat-fullscreen body {
 /* No hover on a touch screen: the @ and private-chat links always show, on the card's right. */
 #thchat.thchat-touch .thchat-side-actions {
   display: inline-flex;
-  position: absolute;
-  top: 50%;
-  right: 4px;
-  gap: 4px;
-  align-items: center;
-  transform: translateY(-50%);
+  flex: none;
+  gap: 6px;
 }
 
-#thchat.thchat-touch .thchat-side-actions a {
-  display: inline-block;
-  margin-right: 4px;
-  padding: 0 7px;
-  border-radius: 9px;
-  background: #e8f0fb;
-  font-size: 12px;
-  line-height: 17px;
+#thchat.thchat-touch #thchat-side-list .thchat-side-actions a {
+  padding: 8px;
+  background: var(--thchat-pill-button);
+}
+
+#thchat.thchat-touch .thchat-side-card {
+  border-radius: 21px;
+  padding: 5px 6px 5px 5px;
+}
+
+#thchat.thchat-touch .thchat-side-card .thchat-avatar {
+  width: 32px;
+  height: 32px;
 }
 
 #thchat.thchat-mobile .thchat-composer {
@@ -2079,10 +2132,6 @@ html.thchat-fullscreen body {
   border-color: #4a515e;
   background: #303641;
   color: #e3e5e8;
-}
-
-#thchat.thchat-touch.thchat-dark .thchat-side-actions a {
-  background: #3a404c;
 }
 
 #thchat.thchat-dark .thchat-menu,

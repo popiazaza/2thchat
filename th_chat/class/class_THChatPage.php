@@ -146,14 +146,14 @@ class THChatPage
 		loadcache('plugin');
 		$config = $_G['cache']['plugin']['th_chat'];
 		$chat = array();
-		$chat['background_css'] = 'background: #eaeaea;';
+		$chat['background_css'] = 'background: #f1f3f6;';
 		$chat['dark_background_css'] = '';
 		if ($config['background_image']) {
 			$url = preg_replace('/["\\\\<>;{}\s]/', '', $config['background_image']);
 			$fit = isset($config['background_fit']) && $config['background_fit'] === 'tile'
 				? ' background-repeat: repeat; background-position: left top;'
 				: ' background-repeat: no-repeat; background-position: center center; background-size: cover;';
-			$chat['background_css'] = 'background-color: #eaeaea; background-image: url("' . $url . '");' . $fit;
+			$chat['background_css'] = 'background-color: #f1f3f6; background-image: url("' . $url . '");' . $fit;
 			// The dark theme sets its own background colour; keep the picture there too.
 			$chat['dark_background_css'] = 'background-image: url("' . $url . '");' . $fit;
 		}
