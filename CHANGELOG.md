@@ -4,6 +4,8 @@
 
 The version number jumps from 3.6.0 to 5.0.0 to match Discuz! X5. Most of the plugin was rewritten.
 
+Compared with 3.6.0, in graphs: [ภาษาไทย](docs/images/whats-new-5.0.0-th.png), [English](docs/images/whats-new-5.0.0-en.png).
+
 ### Upgrading from 3.x
 
 - **Discuz! X5.0 or later is required.** Discuz! X3.4 and X3.5 are no longer supported.

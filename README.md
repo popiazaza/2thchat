@@ -1,13 +1,13 @@
-# 2th Chat
+![2th Chat 5.0.0: ห้องแชทสำหรับ Discuz!](docs/images/banner.png)
 
 ห้องแชท (chatbox) สำหรับเว็บบอร์ด Discuz! X5 มีทั้งภาษาไทย อังกฤษ จีนตัวย่อ และจีนตัวเต็ม โดยใช้ภาษาเดียวกับเว็บบอร์ด
 
 A chatbox plugin for Discuz! X5, in Thai, English, Simplified Chinese and Traditional Chinese (it follows the forum's language).
 
-- ต้นฉบับจากคุณ [newz](https://github.com/newz/2thchat)
-- ปัจจุบันพัฒนาโดย [popiazaza](https://github.com/popiazaza/2thchat)
 - กระทู้พัฒนาที่ [ดิสคัสอินไทย](https://www.discuz.in.th/thread/5/1/1/)
 - ดูการเปลี่ยนแปลงของแต่ละเวอร์ชันได้ที่ [CHANGELOG.md](CHANGELOG.md)
+
+![ตัวอย่างห้องแชท 2th Chat](docs/images/screenshot.png)
 
 ## ความสามารถ
 
@@ -26,6 +26,7 @@ A chatbox plugin for Discuz! X5, in Thai, English, Simplified Chinese and Tradit
 ## ความต้องการของระบบ
 
 - Discuz! X5.0 ขึ้นไป
+- PHP 8.0 ขึ้นไป
 
 ## วิธีการติดตั้ง
 
@@ -38,21 +39,19 @@ A chatbox plugin for Discuz! X5, in Thai, English, Simplified Chinese and Tradit
 
 ## วิธีการอัปเกรด
 
-1. **สำรองฐานข้อมูลก่อน** (เวอร์ชัน 5.0.0 ย้ายข้อมูลแชทไปตารางใหม่)
+1. สำรองฐานข้อมูล
 2. อัปโหลดโฟลเดอร์ `th_chat` เวอร์ชันใหม่ทับของเดิมใน `source/plugin/`
 3. เข้าไปที่ **ศูนย์ผู้ดูแล (AdminCP)** > **ปลั๊กอิน** แล้วคลิก **อัปเกรด** ที่ปลั๊กอิน **2th Chat**
 
-การอัปเกรดจาก 3.x เป็น 5.0.0 จะเก็บข้อความ การตั้งค่า และการแบนไว้ทั้งหมด ส่วนไฟล์เก่าที่ไม่ใช้แล้ว ระบบจะลบให้เอง
-
-> **การแจ้งเตือนกระทู้ใหม่แยกไปเป็นส่วนเสริมแล้ว** ถ้าเคยเปิด "โพสต์กระทู้ใหม่ไปยังห้องแชท" ไว้ ให้ติดตั้งส่วนเสริม **2th Chat Thread Notices** (`th_chat_threadnotice`) หลังอัปเกรด ส่วนเสริมจะใช้การตั้งค่าเดิมให้อัตโนมัติ ถ้าไม่ติดตั้ง ห้องแชทจะไม่แจ้งเตือนกระทู้ใหม่อีก
+ถ้าอัปเกรดจาก 3.x ให้อ่าน [CHANGELOG.md](CHANGELOG.md#upgrading-from-3x) ก่อน
 
 ## ส่วนเสริม (add-ons)
 
-ส่วนเสริมเป็นปลั๊กอินแยกต่างหาก เลือกติดตั้งเฉพาะตัวที่ต้องการได้ (ต้องใช้ 2th Chat 5.0.0 ขึ้นไป)
+ส่วนเสริมเป็นปลั๊กอินแยกต่างหาก เลือกติดตั้งเฉพาะตัวที่ต้องการได้
 
 | ส่วนเสริม | โฟลเดอร์ | ความสามารถ |
 |---|---|---|
-| 2th Chat Thread Notices | `th_chat_threadnotice` | แจ้งในห้องแชทเมื่อมีกระทู้ใหม่หรือมีการแก้ไขกระทู้ (ตั้งให้ผู้โพสต์เลือกเองได้) |
+| 2th Chat Thread Notices | `th_chat_threadnotice` | แจ้งในห้องแชทเมื่อมีคนตั้งหรือแก้ไขกระทู้ (ตั้งให้ผู้โพสต์เลือกเองได้) |
 | 2th Chat New Member | `th_chat_newmember` | แจ้งในห้องแชทเมื่อมีสมาชิกใหม่ |
 | 2th Chat Discord | `th_chat_discord` | เชื่อมห้องแชทกับช่องใน Discord ส่งข้อความถึงกันได้ทั้งสองทาง |
 
@@ -79,11 +78,8 @@ Writing your own add-on: see [ADDONS.md](ADDONS.md).
 - พัฒนาต่อโดย [popiazaza](https://github.com/popiazaza/2thchat) ตั้งแต่เวอร์ชัน 2.x เป็นต้นมา โดยเวอร์ชัน 5.0.0 เขียนใหม่เกือบทั้งหมด
 - สัญญาอนุญาต [Apache License 2.0](LICENSE) ทั้งต้นฉบับและเวอร์ชันปัจจุบัน ส่วนเสริมทั้งสามตัว (`th_chat_discord`, `th_chat_newmember`, `th_chat_threadnotice`) ใช้สัญญาอนุญาต MIT ดูไฟล์ `LICENSE` ในโฟลเดอร์ของแต่ละตัว
 
-เครดิตทั้งสองแสดงอยู่ท้ายหน้าต่างตั้งค่าของห้องแชทด้วย
-
 Originally by [newz](https://github.com/newz/2thchat); maintained by
 [popiazaza](https://github.com/popiazaza/2thchat) since 2.x, with 5.0.0 being close to a rewrite.
 Both the original and this version are under the [Apache License 2.0](LICENSE). The three add-ons
 (`th_chat_discord`, `th_chat_newmember`, `th_chat_threadnotice`) are MIT, see the `LICENSE` in each
-add-on's folder. The same credits
-are shown at the bottom of the chat's settings panel.
+add-on's folder.
