@@ -1,0 +1,118 @@
+{
+    "Title": "Discuz! Plugin",
+    "Version": "X5.0",
+    "Time": "2026-11-15 00:00",
+    "From": "https://www.discuz.in.th",
+    "Data": {
+        "plugin": {
+            "available": "1",
+            "adminid": "1",
+            "name": "2th Chat Discord",
+            "identifier": "th_chat_discord",
+            "description": "plugin_description",
+            "datatables": "",
+            "directory": "th_chat_discord/",
+            "copyright": "popiazaza@discuz.in.th",
+            "version": "1.0.1",
+            "__modules": [
+                {
+                    "name": "admin",
+                    "menu": "Discord",
+                    "url": "",
+                    "type": "3",
+                    "adminid": "1",
+                    "displayorder": "0"
+                }
+            ]
+        },
+        "version": "X5.0",
+        "license": "",
+        "installfile": "install.php",
+        "uninstallfile": "uninstall.php",
+        "upgradefile": "upgrade.php",
+        "var": [
+            {
+                "displayorder": "1",
+                "title": "title_enabled",
+                "description": "desc_enabled",
+                "variable": "enabled",
+                "type": "radio",
+                "value": "0",
+                "extra": ""
+            },
+            {
+                "displayorder": "2",
+                "title": "title_webhook_url",
+                "description": "desc_webhook_url",
+                "variable": "webhook_url",
+                "type": "password",
+                "value": "",
+                "extra": ""
+            },
+            {
+                "displayorder": "3",
+                "title": "title_bot_token",
+                "description": "desc_bot_token",
+                "variable": "bot_token",
+                "type": "password",
+                "value": "",
+                "extra": ""
+            },
+            {
+                "displayorder": "4",
+                "title": "title_channel_id",
+                "description": "desc_channel_id",
+                "variable": "channel_id",
+                "type": "text",
+                "value": "",
+                "extra": ""
+            },
+            {
+                "displayorder": "5",
+                "title": "title_unlinked_messages",
+                "description": "desc_unlinked_messages",
+                "variable": "unlinked_messages",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            {
+                "displayorder": "6",
+                "title": "title_reminder_days",
+                "description": "desc_reminder_days",
+                "variable": "reminder_days",
+                "type": "number",
+                "value": "7",
+                "extra": ""
+            },
+            {
+                "displayorder": "7",
+                "title": "title_pull_interval",
+                "description": "desc_pull_interval",
+                "variable": "pull_interval",
+                "type": "number",
+                "value": "10",
+                "extra": ""
+            },
+            {
+                "displayorder": "8",
+                "title": "title_presence_interval",
+                "description": "desc_presence_interval",
+                "variable": "presence_interval",
+                "type": "select",
+                "value": "0",
+                "extra": "extra_presence_interval"
+            },
+            {
+                "displayorder": "9",
+                "title": "title_dm_enabled",
+                "description": "desc_dm_enabled",
+                "variable": "dm_enabled",
+                "type": "radio",
+                "value": "0",
+                "extra": ""
+            }
+        ],
+        "checkfile": "upgrade_check.php"
+    }
+}
