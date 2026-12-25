@@ -459,9 +459,9 @@
   --thchat-tab-text: #5b6472;
   --thchat-tab-active-text: #262a31;
   --thchat-pill: rgba(255, 255, 255, 0.75);
-  --thchat-pill-hover: #d9e5f2;
+  --thchat-pill-hover: #cdd3dc;
   --thchat-pill-solid: #f9fafb;
-  --thchat-pill-button: rgba(43, 122, 205, 0.14);
+  --thchat-pill-button: rgba(38, 42, 49, 0.12);
   --thchat-panel-text: #303641;
   --thchat-panel-muted: #5b6472;
   --thchat-panel-line: #c3cad4;
@@ -482,7 +482,7 @@
   --thchat-tab-text: #a9b0bc;
   --thchat-tab-active-text: #fff;
   --thchat-pill: rgba(255, 255, 255, 0.07);
-  --thchat-pill-hover: rgba(255, 255, 255, 0.14);
+  --thchat-pill-hover: rgba(255, 255, 255, 0.2);
   --thchat-pill-solid: #30343b;
   --thchat-pill-button: rgba(255, 255, 255, 0.16);
   --thchat-panel-text: #eef0f3;
@@ -1138,6 +1138,10 @@
 
 .thchat-side-card:hover {
   background: var(--thchat-pill-hover);
+}
+
+.thchat-side-card[data-act] {
+  cursor: pointer;
 }
 
 .thchat-private-item {

@@ -958,7 +958,7 @@
           fragment.appendChild(element("div", { className: "thchat-side-heading" }, [element("span", { text: heading }), element("span", { className: "thchat-side-count", text: groupCounts[heading] })]));
         }
         rememberUser(member.uid, member.name, member.color, member.avatar);
-        var name = element("a", { className: "thchat-side-name thchat-user-" + member.uid, href: "javascript:void(0);", "data-act": "profile", "data-uid": member.uid, style: "cursor:pointer" + (member.color ? ";--thchat-color:" + member.color : "") }, [member.banned ? element("strike", { text: member.name }) : member.name]);
+        var name = element("a", { className: "thchat-side-name thchat-user-" + member.uid, href: "javascript:void(0);", style: member.color ? "--thchat-color:" + member.color : null }, [member.banned ? element("strike", { text: member.name }) : member.name]);
         // On hover: mention them, and open a private chat with them. Nothing for yourself.
         var isSelf = !!config.uid && member.uid === config.uid;
         var actions = element("span", { className: "thchat-side-actions" });
@@ -970,7 +970,7 @@
         }
         // Online elsewhere through an add-on (Discord): its icon after the name, and a status dot
         // on the picture (online, idle, do not disturb).
-        var avatarBox = element("div", { className: "thchat-side-avatar" }, [element("img", { src: member.avatar, title: member.name, alt: member.name, className: "thchat-avatar", "data-act": "profile", "data-uid": member.uid, style: "cursor:pointer;", loading: "lazy" })]);
+        var avatarBox = element("div", { className: "thchat-side-avatar" }, [element("img", { src: member.avatar, title: member.name, alt: member.name, className: "thchat-avatar", loading: "lazy" })]);
         var nameLine = [name];
         var memberBadge = nameBadges(member.uid);
         if (member.via) {
@@ -987,7 +987,7 @@
         if (memberBadge) nameLine.push(memberBadge);
         fragment.appendChild(
           element("div", { className: "thchat-side-item" }, [
-            element("div", { className: "thchat-side-card" + (isSelf ? " thchat-side-self" : "") + (member.via ? " thchat-side-via" : "") }, [
+            element("div", { className: "thchat-side-card" + (isSelf ? " thchat-side-self" : "") + (member.via ? " thchat-side-via" : ""), "data-act": "profile", "data-uid": member.uid }, [
               avatarBox,
               element("div", { className: "thchat-side-text" + (member.about ? "" : " thchat-side-oneline") }, [
                 element("div", { className: "thchat-side-nameline" }, nameLine),
@@ -2857,7 +2857,7 @@
       case "edit": startEdit(id); break;
       case "delete": deleteMessage(id); break;
       // Next to the avatar picture itself when that was clicked (its link has no size of its own).
-      case "profile": showProfile(uid, e.target.tagName === "IMG" ? e.target : target); break;
+      case "profile": showProfile(uid, target.tagName === "A" && e.target.tagName === "IMG" ? e.target : target); break;
       case "discuz-window":
         if (!window.showWindow) return; // follow the link
         closeProfile();
