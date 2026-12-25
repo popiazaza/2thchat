@@ -1,0 +1,261 @@
+{
+    "Title": "Discuz! Plugin",
+    "Version": "X5.0",
+    "Time": "2026-11-15 00:00",
+    "From": "https://www.discuz.in.th",
+    "Data": {
+        "plugin": {
+            "available": "1",
+            "adminid": "1",
+            "name": "2th Chat",
+            "identifier": "th_chat",
+            "description": "plugin_description",
+            "datatables": "",
+            "directory": "th_chat/",
+            "copyright": "newz & popiazaza@discuz.in.th",
+            "version": "5.0.0",
+            "__modules": [
+                {
+                    "name": "hook",
+                    "menu": "",
+                    "url": "",
+                    "type": "11",
+                    "adminid": "0",
+                    "displayorder": "0"
+                },
+                {
+                    "name": "hook",
+                    "menu": "",
+                    "url": "",
+                    "type": "28",
+                    "adminid": "0",
+                    "displayorder": "0"
+                }
+            ]
+        },
+        "version": "X5.0",
+        "license": "",
+        "installfile": "install.php",
+        "uninstallfile": "uninstall.php",
+        "upgradefile": "upgrade.php",
+        "checkfile": "upgrade_check.php",
+        "var": [
+            {
+                "displayorder": "1",
+                "title": "title_initial_messages",
+                "description": "",
+                "variable": "initial_messages",
+                "type": "number",
+                "value": "50",
+                "extra": ""
+            },
+            {
+                "displayorder": "2",
+                "title": "title_keep_messages",
+                "description": "desc_keep_messages",
+                "variable": "keep_messages",
+                "type": "number",
+                "value": "10000",
+                "extra": ""
+            },
+            {
+                "displayorder": "3",
+                "title": "title_keep_private_messages",
+                "description": "desc_keep_private_messages",
+                "variable": "keep_private_messages",
+                "type": "number",
+                "value": "0",
+                "extra": ""
+            },
+            {
+                "displayorder": "4",
+                "title": "title_background_image",
+                "description": "",
+                "variable": "background_image",
+                "type": "text",
+                "value": "",
+                "extra": ""
+            },
+            {
+                "displayorder": "5",
+                "title": "title_background_fit",
+                "description": "",
+                "variable": "background_fit",
+                "type": "select",
+                "value": "cover",
+                "extra": "extra_background_fit"
+            },
+            {
+                "displayorder": "6",
+                "title": "title_flood_delay",
+                "description": "desc_flood_delay",
+                "variable": "flood_delay",
+                "type": "number",
+                "value": "1",
+                "extra": ""
+            },
+            {
+                "displayorder": "7",
+                "title": "title_show_to_guests",
+                "description": "desc_show_to_guests",
+                "variable": "show_to_guests",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            {
+                "displayorder": "8",
+                "title": "title_guest_message",
+                "description": "desc_guest_message",
+                "variable": "guest_message",
+                "type": "textarea",
+                "value": "",
+                "extra": ""
+            },
+            {
+                "displayorder": "9",
+                "title": "title_max_length",
+                "description": "",
+                "variable": "max_length",
+                "type": "number",
+                "value": "500",
+                "extra": ""
+            },
+            {
+                "displayorder": "10",
+                "title": "title_allow_html",
+                "description": "desc_allow_html",
+                "variable": "allow_html",
+                "type": "radio",
+                "value": "0",
+                "extra": ""
+            },
+            {
+                "displayorder": "11",
+                "title": "title_allow_smilies",
+                "description": "",
+                "variable": "allow_smilies",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            {
+                "displayorder": "12",
+                "title": "title_allow_bbcode",
+                "description": "",
+                "variable": "allow_bbcode",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            {
+                "displayorder": "13",
+                "title": "title_allow_custom_bbcode",
+                "description": "desc_allow_custom_bbcode",
+                "variable": "allow_custom_bbcode",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            {
+                "displayorder": "14",
+                "title": "title_allow_images",
+                "description": "",
+                "variable": "allow_images",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            {
+                "displayorder": "15",
+                "title": "title_allow_media",
+                "description": "",
+                "variable": "allow_media",
+                "type": "radio",
+                "value": "0",
+                "extra": ""
+            },
+            {
+                "displayorder": "16",
+                "title": "title_gif_key",
+                "description": "desc_gif_key",
+                "variable": "gif_key",
+                "type": "text",
+                "value": "",
+                "extra": ""
+            },
+            {
+                "displayorder": "17",
+                "title": "title_gif_filter",
+                "description": "desc_gif_filter",
+                "variable": "gif_filter",
+                "type": "select",
+                "value": "medium",
+                "extra": "extra_gif_filter"
+            },
+            {
+                "displayorder": "18",
+                "title": "title_gif_groups",
+                "description": "desc_gif_groups",
+                "variable": "gif_groups",
+                "type": "groups",
+                "value": "",
+                "extra": ""
+            },
+            {
+                "displayorder": "19",
+                "title": "title_auto_link_urls",
+                "description": "",
+                "variable": "auto_link_urls",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            {
+                "displayorder": "20",
+                "title": "title_message_editing",
+                "description": "",
+                "variable": "message_editing",
+                "type": "select",
+                "value": "1",
+                "extra": "extra_message_editing"
+            },
+            {
+                "displayorder": "21",
+                "title": "title_default_theme",
+                "description": "",
+                "variable": "default_theme",
+                "type": "select",
+                "value": "light",
+                "extra": "extra_default_theme"
+            },
+            {
+                "displayorder": "22",
+                "title": "title_default_font_size",
+                "description": "",
+                "variable": "default_font_size",
+                "type": "select",
+                "value": "12px",
+                "extra": "extra_default_font_size"
+            },
+            {
+                "displayorder": "23",
+                "title": "title_default_chat_height",
+                "description": "",
+                "variable": "default_chat_height",
+                "type": "select",
+                "value": "400",
+                "extra": "300 = 300px\n350 = 350px\n400 = 400px\n450 = 450px\n500 = 500px\n550 = 550px\n600 = 600px\n650 = 650px\n700 = 700px\n750 = 750px\n800 = 800px"
+            },
+            {
+                "displayorder": "24",
+                "title": "title_image_cleanup_days",
+                "description": "desc_image_cleanup_days",
+                "variable": "image_cleanup_days",
+                "type": "number",
+                "value": "0",
+                "extra": ""
+            }
+        ]
+    }
+}

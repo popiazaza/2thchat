@@ -1,0 +1,29 @@
+<!--{block return}-->
+<link rel="stylesheet" type="text/css" href="source/plugin/th_chat/static/css/th_chat.min.css?v={$card['asset']}" />
+<div class="thchat-card">
+  <a class="thchat-card-head" href="plugin.php?id=th_chat:chat_full">
+    <span class="thchat-card-title">{lang th_chat:chat_title}</span>
+    <span class="thchat-card-online"><i></i>{lang th_chat:online} {$card['online']}</span>
+  </a>
+  <!--{if $card['hidden']}-->
+  <div class="thchat-card-guest">{$card['guest_message']}</div>
+  <!--{else}-->
+  <!--{if $card['unread']}-->
+  <a class="thchat-card-unread" href="plugin.php?id=th_chat:chat_full">{$card['unread']}</a>
+  <!--{/if}-->
+  <a class="thchat-card-messages" href="plugin.php?id=th_chat:chat_full">
+    <!--{loop $card['messages'] $message}-->
+    <span class="thchat-card-message">
+      <img src="{$message['avatar']}" alt="" class="thchat-card-avatar" loading="lazy" />
+      <span class="thchat-card-text"><b{if $message['color']} style="color:{$message['color']}"{/if}>{$message['name']}</b> {$message['text']}</span>
+      <span class="thchat-card-time">{$message['time']}</span>
+    </span>
+    <!--{/loop}-->
+    <!--{if !$card['messages']}-->
+    <span class="thchat-card-empty">{lang th_chat:card_empty}</span>
+    <!--{/if}-->
+  </a>
+  <a class="thchat-card-open" href="plugin.php?id=th_chat:chat_full">{lang th_chat:open_chat}</a>
+  <!--{/if}-->
+</div>
+<!--{/block}-->

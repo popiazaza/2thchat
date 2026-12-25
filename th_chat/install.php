@@ -2,34 +2,33 @@
 if (!defined('IN_DISCUZ')) {
 	exit('Access Denied');
 }
-DB::query("DROP TABLE IF EXISTS `" . DB::table('newz_data') . "`;");
-DB::query("CREATE TABLE IF NOT EXISTS `" . DB::table('newz_data') . "` (
-	`id` int(12) unsigned NOT NULL auto_increment,
-	`uid` mediumint(8) unsigned NOT NULL,
-	`touid` mediumint(8) unsigned NOT NULL,
-	`icon` mediumtext NOT NULL,
-	`text` mediumtext NOT NULL,
-	`time` int(10) unsigned NOT NULL,
-	`ip` varchar(25) NOT NULL,
-	`unread` int(1) NOT NULL DEFAULT 0,
-	PRIMARY KEY  (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4;");
-DB::query("DROP TABLE IF EXISTS `" . DB::table('newz_nick') . "`;");
-DB::query("CREATE TABLE IF NOT EXISTS `" . DB::table('newz_nick') . "` (
-	`uid` mediumint(8) unsigned NOT NULL,
-	`setting` TEXT NOT NULL DEFAULT '',
-	`ban` INT(10) UNSIGNED NOT NULL DEFAULT '0',
-	PRIMARY KEY (`uid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;");
-DB::insert(
-	'newz_data',
-	array(
-		'uid' => 1,
-		'touid' => 0,
-		'icon' => 'alert',
-		'text' => 'ยินดีต้อนรับสู่ห้องแชท คุณสามารถเริ่มพิมพ์ข้อความของคุณได้ด้านล่างนี้~!',
-		'time' => TIMESTAMP,
-		'ip' => $_G['clientip']
-	)
-);
+require_once libfile('class/THChatSchema', 'plugin/th_chat');
+
+foreach (THChatSchema::tables() as $table) {
+	DB::query("DROP TABLE IF EXISTS " . DB::table($table));
+}
+THChatSchema::create_tables();
+// In case this version was uploaded over an older one that was uninstalled first.
+THChatSchema::remove_obsolete_files();
+
+// $installlang (set by Discuz) comes from i18n/<forum language>/lang_plugin.php, so the default
+// notice and the first message are written in the forum's language at install time.
+$install_texts = isset($installlang) && is_array($installlang) ? $installlang : array();
+
+$plugin = C::t('common_plugin')->fetch_by_identifier('th_chat');
+if ($plugin) {
+	// The notice (THChatAPI::NOTICE_CACHE): as shown, and as typed for its editor.
+	$notice = isset($install_texts['default_notice']) ? $install_texts['default_notice'] : 'Welcome to the chat room';
+	savecache('th_chat_notice_raw', array('html' => dhtmlspecialchars($notice), 'raw' => $notice));
+	include_once libfile('function/cache');
+	updatecache('plugin');
+}
+
+require_once libfile('class/THChatMessage', 'plugin/th_chat');
+THChatMessage::insert(array(
+	'uid' => 1,
+	'type' => 'alert',
+	'html' => isset($install_texts['welcome_message']) ? $install_texts['welcome_message'] : 'Welcome to the chat room! Type your message below to start chatting~!',
+	'ip' => $_G['clientip'],
+));
 $finish = TRUE;

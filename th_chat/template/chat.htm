@@ -1,0 +1,108 @@
+<!--{block return}-->
+<!--{if $chat['hidden']}-->
+<!--{if $chat['guest_message']}-->
+{$chat['guest_message']}
+<!--{/if}-->
+<!--{else}-->
+<link rel="stylesheet" type="text/css" href="{$_G[setting][csspath]}{STYLEID}_forum_viewthread.css?{VERHASH}" />
+<link rel="stylesheet" type="text/css"
+  href="source/plugin/th_chat/static/css/th_chat.min.css?v={$chat['asset']}" />
+<div style="width:100%;margin:0 auto;">
+  <style type="text/css">
+    #thchat-messages {
+      height: {$chat['chat_height']}px;
+	    font-size: {$chat['font_size']};
+      {$chat['background_css']}
+    }
+    #thchat-side-list {
+      height: {$chat['chat_height']}px;
+    }
+    <!--{if $chat['dark_background_css']}-->
+    #thchat.thchat-dark #thchat-messages {
+      {$chat['dark_background_css']}
+    }
+    <!--{/if}-->
+  </style>
+  <script>
+    var THChatConfig = {$chat['js']};
+  </script>
+  <script src="source/plugin/th_chat/static/js/th_chat.min.js?v={$chat['asset']}"></script>
+  <div id="thchat" class="thchat-{$chat['theme']}">
+    <div id="thchat-layout">
+      <div>
+        <div class="thchat-notice-bar">
+          <div class="thchat-bar-tools">
+            <!--{if $chat['is_site_mod']}-->
+            <a href="javascript:void(0);" class="thchat-bar-icon thchat-icon-edit" title="{lang th_chat:edit_notice}"
+              onclick="THChat.editNotice();"></a>
+            <!--{/if}-->
+          </div>
+          <div id="thchat-notice">{lang th_chat:loading_notice}</div>
+        </div>
+        <div style="text-align: center;">
+          <div class="thchat-tab thchat-tab-general thchat-active">
+            {lang th_chat:online} <span id="thchat-online-count">?</span>
+          </div>
+          <div class="thchat-tab thchat-tab-private">
+            {lang th_chat:private} <span id="thchat-unread-count"></span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div>
+          <div class="thchat-private-banner" style="display: none;"></div>
+          <div id="thchat-messages">
+            <div style="text-align: center;margin-top: 140px;">
+              <img src="source/plugin/th_chat/static/images/loading.svg" alt="Load" />
+            </div >
+          </div>
+          <div id="thchat-new-messages">{lang th_chat:new_messages_below}</div>
+          <div class="thchat-banners">
+            <div class="thchat-command-banner"></div>
+          </div>
+        </div>
+        <div id="thchat-side-list">
+          <div style="text-align: center;margin-top: 140px;"><img src = "source/plugin/th_chat/static/images/loading.svg"></div>
+        </div>
+      </div>
+      <div style="grid-template-columns: auto;">
+        <div id="thchat-alert"></div>
+        <div class="thchat-input-row" style="display: flex;">
+          <!--{if $chat['can_upload']}--><div id="thchat-upload-button" title="{lang th_chat:upload_image}"></div><!--{/if}-->
+          <!--{if $_G['config']['db']['1']['dbcharset'] == 'utf8mb4'}-->
+          <div id="thchat-emoji-button" title="{lang th_chat:emoji}"></div>
+          <div id="thchat-emoji-popup"></div>
+          <!--{/if}-->
+          <!--{if $chat['gif']}-->
+          <div id="thchat-gif-button" title="{lang th_chat:gif}">GIF</div>
+          <div id="thchat-gif-popup" style="display:none"></div>
+          <!--{/if}--><input name="mtname" type="text" id="thchat-editor-message" maxlength="{$chat['max_length']}"
+            placeholder="{lang th_chat:input_placeholder}" />
+        </div>
+        <div class="thchat-toolbar">
+          <div class="thchat-toolbar-tools">
+            <a href="plugin.php?id=th_chat:chat_full" class="thchat-bar-icon thchat-icon-fullscreen"
+              title="{lang th_chat:fullscreen}"></a>
+            <!--{if $_G['uid']}-->
+            <a href="javascript:void(0);" id="thchat-settings-button" class="thchat-bar-icon thchat-icon-settings"
+              data-act="settings" title="{lang th_chat:settings}"></a>
+            <!--{/if}-->
+          </div>
+          <div>
+            <script src="static/js/seditor.js"></script>
+            <div class="fpd thchat-editor">
+              {$chat['editor']}
+              <script src="data/cache/common_smilies_var.js?{VERHASH}" reload="1"></script>
+              <script reload="1">
+                smilies_show('thchat-smilies', 9, 'thchat-editor-');
+              </script>
+              <input id="thchat-upload-input" type="file" name="upload" accept="image/*">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--{/if}-->
+<!--{/block}-->
