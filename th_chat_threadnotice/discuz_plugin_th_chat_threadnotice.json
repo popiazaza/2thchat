@@ -1,0 +1,78 @@
+{
+    "Title": "Discuz! Plugin",
+    "Version": "X5.0",
+    "Time": "2026-11-15 00:00",
+    "From": "https://www.discuz.in.th",
+    "Data": {
+        "plugin": {
+            "available": "1",
+            "adminid": "1",
+            "name": "2th Chat Thread Notices",
+            "identifier": "th_chat_threadnotice",
+            "description": "plugin_description",
+            "datatables": "",
+            "directory": "th_chat_threadnotice/",
+            "copyright": "popiazaza@discuz.in.th",
+            "version": "1.0.1",
+            "__modules": [
+                {
+                    "name": "hook",
+                    "menu": "",
+                    "url": "",
+                    "type": "11",
+                    "adminid": "0",
+                    "displayorder": "0"
+                },
+                {
+                    "name": "hook",
+                    "menu": "",
+                    "url": "",
+                    "type": "28",
+                    "adminid": "0",
+                    "displayorder": "0"
+                }
+            ]
+        },
+        "version": "X5.0",
+        "license": "",
+        "installfile": "install.php",
+        "var": [
+            {
+                "displayorder": "1",
+                "title": "title_new_thread",
+                "description": "",
+                "variable": "new_thread",
+                "type": "select",
+                "value": "2",
+                "extra": "extra_new_thread"
+            },
+            {
+                "displayorder": "2",
+                "title": "title_edited_thread",
+                "description": "",
+                "variable": "edited_thread",
+                "type": "select",
+                "value": "3",
+                "extra": "extra_edited_thread"
+            },
+            {
+                "displayorder": "3",
+                "title": "title_forums",
+                "description": "desc_forums",
+                "variable": "forums",
+                "type": "forums",
+                "value": "",
+                "extra": ""
+            },
+            {
+                "displayorder": "4",
+                "title": "title_forum_name",
+                "description": "",
+                "variable": "forum_name",
+                "type": "radio",
+                "value": "0",
+                "extra": ""
+            }
+        ]
+    }
+}
