@@ -3,6 +3,7 @@ if (!defined('IN_DISCUZ')) {
 	exit('Access Denied');
 }
 require_once libfile('class/THChatMessage', 'plugin/th_chat');
+require_once __DIR__ . '/class_THChatLanguage.php';
 
 // Data for the chat templates (template/chat.htm, template/touch/).
 class THChatPage
@@ -91,6 +92,7 @@ class THChatPage
 	public static function card($limit = 3)
 	{
 		global $_G;
+		THChatLanguage::prepare();
 		loadcache('plugin');
 		$config = $_G['cache']['plugin']['th_chat'];
 		require_once libfile('class/THChatOnline', 'plugin/th_chat');
@@ -143,6 +145,7 @@ class THChatPage
 	public static function chat()
 	{
 		global $_G;
+		THChatLanguage::prepare();
 		loadcache('plugin');
 		$config = $_G['cache']['plugin']['th_chat'];
 		$chat = array();

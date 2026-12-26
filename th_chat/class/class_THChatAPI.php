@@ -38,6 +38,7 @@ class THChatAPI
 
 	public static function run($action)
 	{
+		THChatLanguage::prepare(false);
 		header('Content-Type: application/json; charset=utf-8');
 		if (!isset(self::$actions[$action])) {
 			http_response_code(404);

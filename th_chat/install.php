@@ -13,7 +13,8 @@ THChatSchema::remove_obsolete_files();
 
 // $installlang (set by Discuz) comes from i18n/<forum language>/lang_plugin.php, so the default
 // notice and the first message are written in the forum's language at install time.
-$install_texts = isset($installlang) && is_array($installlang) ? $installlang : array();
+require_once __DIR__ . '/class/class_THChatLanguage.php';
+$install_texts = THChatLanguage::install($installlang ?? array());
 
 $plugin = C::t('common_plugin')->fetch_by_identifier('th_chat');
 if ($plugin) {
